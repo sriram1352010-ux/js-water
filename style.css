@@ -1,0 +1,95 @@
+:root {
+    --primary: #0066ff;
+    --secondary: #00d2ff;
+    --dark: #1a1a1a;
+    --success: #25D366;
+    --bg: #f0f2f5;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body { 
+    margin: 0; 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg); 
+    padding-bottom: 90px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+.container { max-width: 500px; margin: auto; padding: 15px; }
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.card-title {
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.subtitle { font-size: 12px; color: #888; margin-top: -8px; margin-bottom: 15px; }
+
+/* Pricing List Styles */
+.info-list { list-style: none; padding: 0; margin: 0 0 15px 0; }
+.info-list li { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 8px 0; 
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+.info-list li strong { color: var(--primary); cursor: pointer; text-decoration: underline; }
+
+label { display: block; font-size: 11px; font-weight: 700; color: #666; margin-bottom: 5px; text-transform: uppercase; }
+
+select, input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-whatsapp { background: var(--success); color: white; }
+.btn-call { background: var(--primary); color: white; }
+.btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+
+.bottom-nav {
+    position: fixed;
+    bottom: 15px; left: 15px; right: 15px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.nav-item { text-decoration: none; color: #888; font-size: 11px; display: flex; flex-direction: column; align-items: center; }
+.nav-item.active { color: var(--primary); }
+.nav-icon { font-size: 20px; }
