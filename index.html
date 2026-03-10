@@ -3,78 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS Water Agencies | Palani</title>
+    <title>JS Water Pro | Premium Supply</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<div class="status-bar" id="shop-status">
+    Checking Shop Status...
+</div>
+
 <header>
-    <div class="logo-area">
-        <h1>JS WATER</h1>
-        <p>Pure Drinking Water • Palani</p>
+    <div class="profile-section">
+        <div class="avatar">JS</div>
+        <div class="header-text">
+            <h1>JS WATER AGENCIES</h1>
+            <p>Premium Service in Palani</p>
+        </div>
     </div>
 </header>
 
 <div class="container">
-
-    <div class="card info-highlight">
-        <div class="card-title">📞 Inquiry & Pricing</div>
-        <ul class="info-list">
-            <li><span>For price details:</span> <strong onclick="callNow()">Call Now</strong></li>
-            <li><span>For more details:</span> <strong onclick="callNow()">Call Now</strong></li>
-            <li><span>For quick delivery:</span> <strong onclick="callNow()">Call Now</strong></li>
-        </ul>
-        <button class="btn btn-call" onclick="callNow()">
-            📞 Call: 9994087966
-        </button>
+    <div class="quick-grid">
+        <div class="q-card" onclick="callNow()">
+            <span class="icon">📞</span>
+            <span>Call Rates</span>
+        </div>
+        <div class="q-card" onclick="window.open('https://wa.me/919659708733')">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </div>
     </div>
 
-    <div class="card">
-        <div class="card-title">🛒 WhatsApp Order</div>
-        <p class="subtitle">Fill details for a digital receipt</p>
+    <div class="main-card">
+        <div class="card-header">
+            <h3>Place Quick Order</h3>
+            <span class="step-tag">Step 1 of 2</span>
+        </div>
         
-        <label>Select Size</label>
-        <select id="water-type">
-            <option value="20L Normal Can">20 Litre Can (Normal Temp)</option>
-            <option value="300ml Bottles (Box)">300ml Bottles (Box)</option>
-            <option value="500ml Bottles (Box)">500ml (Half Liter) Box</option>
-            <option value="1 Liter Bottles (Box)">1 Liter Box</option>
-        </select>
+        <div class="input-group">
+            <label>Select Product</label>
+            <select id="water-type" onchange="updateEstimate()">
+                <option value="20L Normal Can">20 Litre Can (Normal)</option>
+                <option value="300ml Bottles (Box)">300ml Bottles (Box)</option>
+                <option value="500ml Bottles (Box)">500ml Bottles (Box)</option>
+                <option value="1 Liter Bottles (Box)">1 Liter Bottles (Box)</option>
+            </select>
+        </div>
 
-        <label>Quantity</label>
-        <input type="number" id="qty" value="1" min="1">
+        <div class="input-group">
+            <label>Quantity</label>
+            <div class="qty-stepper">
+                <button onclick="changeQty(-1)">-</button>
+                <input type="number" id="qty" value="1" readonly>
+                <button onclick="changeQty(1)">+</button>
+            </div>
+        </div>
 
-        <label>Delivery Address</label>
-        <textarea id="addr" rows="2" placeholder="Enter your area in Palani..."></textarea>
+        <div class="input-group">
+            <label>Delivery Address</label>
+            <textarea id="addr" placeholder="Type your address here..."></textarea>
+            <small id="saved-msg" style="display:none; color: green;">✓ Address saved for next time</small>
+        </div>
 
-        <button class="btn btn-whatsapp" onclick="sendOrder()">
-            Send Order via WhatsApp
+        <div class="estimate-box">
+            <span>Estimated Total:</span>
+            <span id="price-est">Call for Price</span>
+        </div>
+
+        <button class="btn-primary" onclick="processOrder()">
+            Confirm via WhatsApp
         </button>
     </div>
 
-    <div class="card">
-        <div class="card-title">🚕 Auto Service</div>
-        <p>Local auto service available in Palani.</p>
-        <button class="btn btn-outline" onclick="callNow()">Call for Quick Booking</button>
+    <div class="service-strip" onclick="callNow()">
+        <div class="strip-info">
+            <strong>🚕 Need a Ride?</strong>
+            <span>Local Auto Service Available</span>
+        </div>
+        <div class="strip-btn">Call Now</div>
     </div>
-
 </div>
 
-<div class="bottom-nav">
-    <a href="tel:9994087966" class="nav-item">
-        <span class="nav-icon">📞</span>
-        <span>Call</span>
-    </a>
-    <a href="#" class="nav-item active">
-        <span class="nav-icon">🏠</span>
-        <span>Home</span>
-    </a>
-    <a href="https://wa.me/919659708733" class="nav-item">
-        <span class="nav-icon">💬</span>
-        <span>Chat</span>
-    </a>
-</div>
+<a href="tel:9994087966" class="fab">
+    <span>📞</span>
+</a>
 
 <script src="script.js"></script>
 </body>

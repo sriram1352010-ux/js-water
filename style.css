@@ -1,95 +1,90 @@
 :root {
-    --primary: #0066ff;
-    --secondary: #00d2ff;
-    --dark: #1a1a1a;
-    --success: #25D366;
-    --bg: #f0f2f5;
+    --brand: #0052cc;
+    --accent: #00e5ff;
+    --surface: #ffffff;
+    --bg: #f4f7fa;
+    --text: #172b4d;
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
 
-body { 
-    margin: 0; 
-    font-family: 'Inter', sans-serif; 
-    background-color: var(--bg); 
-    padding-bottom: 90px;
+body { background: var(--bg); margin: 0; padding-bottom: 100px; color: var(--text); }
+
+/* Status Bar */
+.status-bar { 
+    background: #ebecf0; text-align: center; padding: 8px; 
+    font-size: 12px; font-weight: 700; transition: 0.3s;
 }
+.open { background: #d4edda; color: #155724; }
+.closed { background: #f8d7da; color: #721c24; }
 
 header {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: var(--brand);
     color: white;
-    padding: 30px 20px;
-    text-align: center;
-    border-bottom-left-radius: 25px;
-    border-bottom-right-radius: 25px;
+    padding: 40px 20px;
+    border-radius: 0 0 30px 30px;
 }
 
-.container { max-width: 500px; margin: auto; padding: 15px; }
-
-.card {
-    background: white;
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 15px;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+.profile-section { display: flex; align-items: center; gap: 15px; }
+.avatar { 
+    width: 60px; height: 60px; background: white; color: var(--brand);
+    border-radius: 20px; display: flex; align-items: center; 
+    justify-content: center; font-weight: 800; font-size: 24px;
 }
 
-.card-title {
-    font-weight: 800;
-    color: var(--primary);
-    margin-bottom: 10px;
-    font-size: 18px;
+.container { padding: 20px; max-width: 500px; margin: auto; margin-top: -30px; }
+
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.q-card { 
+    background: white; padding: 15px; border-radius: 15px; text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); font-weight: 600;
 }
+.q-card .icon { display: block; font-size: 24px; margin-bottom: 5px; }
 
-.subtitle { font-size: 12px; color: #888; margin-top: -8px; margin-bottom: 15px; }
-
-/* Pricing List Styles */
-.info-list { list-style: none; padding: 0; margin: 0 0 15px 0; }
-.info-list li { 
-    display: flex; 
-    justify-content: space-between; 
-    padding: 8px 0; 
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 14px;
-}
-.info-list li strong { color: var(--primary); cursor: pointer; text-decoration: underline; }
-
-label { display: block; font-size: 11px; font-weight: 700; color: #666; margin-bottom: 5px; text-transform: uppercase; }
-
-select, input, textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-family: inherit;
-}
-
-.btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.btn-whatsapp { background: var(--success); color: white; }
-.btn-call { background: var(--primary); color: white; }
-.btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
-
-.bottom-nav {
-    position: fixed;
-    bottom: 15px; left: 15px; right: 15px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    padding: 10px;
-    border-radius: 20px;
+.main-card { 
+    background: white; border-radius: 25px; padding: 25px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
-.nav-item { text-decoration: none; color: #888; font-size: 11px; display: flex; flex-direction: column; align-items: center; }
-.nav-item.active { color: var(--primary); }
-.nav-icon { font-size: 20px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.step-tag { background: #eef2ff; color: var(--brand); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+.input-group { margin-bottom: 20px; }
+label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; opacity: 0.7; }
+
+select, textarea {
+    width: 100%; padding: 15px; border: 2px solid #edeff2;
+    border-radius: 12px; font-size: 15px; background: #f9fbfe;
+}
+
+.qty-stepper { display: flex; align-items: center; gap: 15px; }
+.qty-stepper button { 
+    width: 45px; height: 45px; border-radius: 12px; border: none;
+    background: var(--brand); color: white; font-size: 20px; font-weight: bold;
+}
+.qty-stepper input { border: none; width: 40px; text-align: center; font-size: 18px; font-weight: 800; }
+
+.estimate-box { 
+    background: #f8f9fc; padding: 15px; border-radius: 12px;
+    display: flex; justify-content: space-between; margin-bottom: 20px;
+    border: 1px dashed #ccd5e0; font-weight: 700;
+}
+
+.btn-primary {
+    width: 100%; background: var(--brand); color: white; border: none;
+    padding: 18px; border-radius: 15px; font-size: 16px; font-weight: 800;
+    box-shadow: 0 4px 15px rgba(0, 82, 204, 0.3);
+}
+
+.service-strip {
+    margin-top: 20px; background: white; padding: 15px; border-radius: 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-left: 5px solid #ffab00;
+}
+
+.fab {
+    position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+    background: var(--brand); border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; text-decoration: none;
+    font-size: 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
